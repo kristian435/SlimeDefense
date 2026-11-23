@@ -68,7 +68,9 @@ public class WaveSpawner : MonoBehaviour
             return;
         }
         Vector3 spawnPos = spawnPoint != null ? spawnPoint.position : transform.position;
-        Instantiate(prefabToSpawn, spawnPos, Quaternion.identity);
+        var spawnedSlime = Instantiate(prefabToSpawn, spawnPos, Quaternion.identity);
+
+        spawnedSlime.transform.rotation = Quaternion.Euler(0, 180, 0);
     }
     public bool AllWavesFinished()
     {

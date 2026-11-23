@@ -33430,6 +33430,9 @@ MonoBehaviour:
     enemyPrefab: {fileID: 1044416133181611241, guid: c93a0f5e05adebb42998d2d45706b7a0, type: 3}
     count: 5
   - waveName: aalto
+    enemyPrefab: {fileID: 7804328342640951678, guid: 88e716fc66a9c8a448994ed3a5ef7ab5, type: 3}
+    count: 10
+  - waveName: aalto
     enemyPrefab: {fileID: 7804328342640951678, guid: f0c857da69b64464997fbe8415be9ea5, type: 3}
     count: 7
   - waveName: aalto
@@ -33445,7 +33448,10 @@ MonoBehaviour:
     enemyPrefab: {fileID: 7804328342640951678, guid: f0c857da69b64464997fbe8415be9ea5, type: 3}
     count: 20
   - waveName: aalto
-    enemyPrefab: {fileID: 7804328342640951678, guid: f0c857da69b64464997fbe8415be9ea5, type: 3}
+    enemyPrefab: {fileID: 7804328342640951678, guid: 88e716fc66a9c8a448994ed3a5ef7ab5, type: 3}
+    count: 20
+  - waveName: aalto
+    enemyPrefab: {fileID: 7804328342640951678, guid: 83e9b17f1a9f0e448a181e4d43dfc0b6, type: 3}
     count: 20
   spawnPoint: {fileID: 1304346490}
   timeBetweenWaves: 1
@@ -44792,13 +44798,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 769052254}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.22043823, y: -0.09916004, z: -0.009005523, w: 0.97030574}
-  m_LocalPosition: {x: -6.0175834, y: 33.736656, z: -40.20519}
+  m_LocalRotation: {x: 0.21826248, y: 0, z: 0, w: 0.97589016}
+  m_LocalPosition: {x: -4.46, y: 30, z: -31.64}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 25.214, y: -12.538001, z: -3.8780003}
+  m_LocalEulerAnglesHint: {x: 25.214, y: 0, z: 0}
 --- !u!81 &769052256
 AudioListener:
   m_ObjectHideFlags: 0
@@ -80923,7 +80929,7 @@ Transform:
   m_GameObject: {fileID: 1304346489}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 6.616, y: 21.266, z: -11.553}
+  m_LocalPosition: {x: 6.616, y: 20.35, z: -11.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
