@@ -19,12 +19,21 @@ public class Tower : MonoBehaviour
     [SerializeField] private Transform partToRotate;
     [SerializeField] private float turnSpeed = 20f;
 
+    public int buildCost { get; private set; }
+    private int totalInvested;
+
     private Transform target;
     private float fireCountdown = 0f;
 
     private void Start()
     {
         InvokeRepeating("UpdateTarget", 0f, 0.5f);
+    }
+
+    public void SetBuildCost(int cost)
+    {
+        buildCost = cost;
+        totalInvested = cost;
     }
 
     void UpdateTarget()
@@ -100,10 +109,15 @@ public class Tower : MonoBehaviour
     }
     public void Upgrade()
     {
+        totalInvested += upgradeCost;
         damage += 0.5f;
         range += 0.5f;
         upgradeCost = Mathf.RoundToInt(upgradeCost * 1.5f);
-        Debug.Log("Tornia päivitetty! Uusi damage: " + damage);
+        Debug.Log("Tornia päivitetty! Uusi damage: " + damage + ", sijoitettu yhteensä: " + totalInvested);
+    }
+    public int GetRefundAmount()
+    {
+        return totalInvested / 2;
     }
 
     private void OnDrawGizmosSelected()

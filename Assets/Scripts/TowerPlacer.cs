@@ -121,7 +121,11 @@ public class TowerPlacer : MonoBehaviour
                         Destroy(indicator.gameObject);
                     }
                     Tower towerScript = currentPreviewTower.GetComponent<Tower>();
-                    if (towerScript != null) towerScript.enabled = true;
+                    if (towerScript != null)
+                    {
+                        towerScript.SetBuildCost(currentTowerCost);
+                        towerScript.enabled = true;
+                    }
 
                     Collider[] colliders = currentPreviewTower.GetComponentsInChildren<Collider>();
                     foreach (Collider col in colliders)

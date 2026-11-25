@@ -59,7 +59,7 @@ public class TowerManager : MonoBehaviour
                 Debug.Log("Ei tarpeeksi rahaa päivitykseen");
             }
         }
-    }
+    }   
     public void SellTower()
     {
         if (selectedTower == null)
@@ -67,7 +67,7 @@ public class TowerManager : MonoBehaviour
 
         if (GameManager.Instance != null)
         {
-            int refund = selectedTower.upgradeCost / 2;
+            int refund = selectedTower.GetRefundAmount();
             GameManager.Instance.AddMoney(refund);
         }
         Destroy(selectedTower.gameObject);
