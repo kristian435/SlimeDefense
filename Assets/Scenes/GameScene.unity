@@ -34059,6 +34059,9 @@ MonoBehaviour:
   - waveName: aalto
     enemyPrefab: {fileID: 7804328342640951678, guid: 83e9b17f1a9f0e448a181e4d43dfc0b6, type: 3}
     count: 20
+  - waveName: aalto
+    enemyPrefab: {fileID: 1044416133181611241, guid: ee0023f86d4dc394bacdb9435444f6f7, type: 3}
+    count: 20
   spawnPoint: {fileID: 1304346490}
   timeBetweenWaves: 1
   spawnInterval: 1
