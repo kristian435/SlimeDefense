@@ -82,14 +82,22 @@ public class EnemyMover : MonoBehaviour
         if (hasReachedEnd) return;
         hasReachedEnd = true;
 
-        if (GameManager.Instance != null)
+        EnemyHealth health = GetComponent<EnemyHealth>();
+        if (health != null)
         {
-            GameManager.Instance.LoseLife();
+            health.ReachGoal();
         }
         else
         {
-            Debug.LogWarning("EnemyMover: Kentältä ei löytynyt GameManager-komponenttia!", gameObject);
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.LoseLife();
+            }
+            else
+            {
+                Debug.LogWarning("EnemyMover: Kentältä ei löytynyt GameManager-komponenttia!", gameObject);
+            }
+            Destroy(gameObject);
         }
-        Destroy(gameObject);
     }
 }

@@ -391,7 +391,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 250
-  moneyWorth: 500
+  moneyWorth: 350
+  playerDamageOnLeak: 8
 --- !u!1 &2604427851714204071
 GameObject:
   m_ObjectHideFlags: 0

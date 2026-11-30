@@ -35768,6 +35768,12 @@ MonoBehaviour:
   - waveName: aalto
     enemyPrefab: {fileID: 1612044917702916865, guid: f0c3d47820861da4f9bbb5cc961bc0fb, type: 3}
     count: 20
+  - waveName: aalto
+    enemyPrefab: {fileID: 1044416133181611241, guid: fdac4dbf646e7c04cb1637d42bcfe690, type: 3}
+    count: 20
+  - waveName: aalto
+    enemyPrefab: {fileID: 1612044917702916865, guid: 639e53d6eecc26b4090d92aab76fd42b, type: 3}
+    count: 1
   spawnPoint: {fileID: 1304346490}
   timeBetweenWaves: 1
   spawnInterval: 1
@@ -48290,7 +48296,7 @@ Transform:
   m_GameObject: {fileID: 769052254}
   serializedVersion: 2
   m_LocalRotation: {x: 0.21826248, y: 0, z: 0, w: 0.97589016}
-  m_LocalPosition: {x: -4.46, y: 30, z: -31.64}
+  m_LocalPosition: {x: -4.46, y: 29.6, z: -35.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -48436,7 +48442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd9239ebedcaf9e4db47d17a4bf95058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FreeCamBounds
-  minBounds: {x: -50, y: 16, z: -36}
+  minBounds: {x: -50, y: 16, z: -40}
   maxBounds: {x: 15, y: 35, z: -5}
 --- !u!143 &769052263
 CharacterController:

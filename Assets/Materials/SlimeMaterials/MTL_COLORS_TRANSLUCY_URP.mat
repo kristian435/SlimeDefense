@@ -22,7 +22,7 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: MTL_COLORS_TRANSLUCY_URP
   m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
-  m_Parent: {fileID: 2100000, guid: 32896a7b149b3814a88d9f15196aa7a1, type: 2}
+  m_Parent: {fileID: 2100000, guid: 6ba56e24a67538b429714cf9324ced45, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _ALPHAPREMULTIPLY_ON
