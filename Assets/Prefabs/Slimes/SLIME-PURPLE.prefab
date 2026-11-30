@@ -558,8 +558,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3743cb686d3c4124bbe4a0df14a009e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 18
-  moneyWorth: 100
+  maxHealth: 22
+  moneyWorth: 150
 --- !u!1 &8561924004879047639
 GameObject:
   m_ObjectHideFlags: 0

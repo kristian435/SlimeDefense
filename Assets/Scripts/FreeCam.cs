@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(CharacterController))]
 public class FreeCam : MonoBehaviour
 {
     [Header("Liikkumis asetukset")]
@@ -10,9 +11,14 @@ public class FreeCam : MonoBehaviour
     [SerializeField] private float maxY = 40f;
     [Header("Hiiren asetus")]
     [SerializeField] private float mouseSens = 2f;
+    private CharacterController controller;
     private float rotationX = 0f;
     private float rotationY = 0f;
 
+    private void Awake()
+    {
+        controller = GetComponent<CharacterController>();
+    }
     private void Start()
     {
         Vector3 angles = transform.eulerAngles;
@@ -45,7 +51,7 @@ public class FreeCam : MonoBehaviour
         right.Normalize();
 
         Vector3 moveDirection = (forward * vertical +  right * horizontal + Vector3.up * upward).normalized;
-        transform.position += moveDirection * moveSpeed * Time.deltaTime;
+        Vector3 totalMove = moveDirection * moveSpeed * Time.deltaTime;
 
         if (mouse != null && mouse.rightButton.isPressed)
         {
@@ -62,13 +68,15 @@ public class FreeCam : MonoBehaviour
             if (scroll != 0f)
             {
                 float scrollAmount = scroll * 0.001f * scrollSpeed;
-
-                transform.position += transform.forward * scrollAmount;
-
-                Vector3 pos = transform.position;
-                pos.y = Mathf.Clamp(pos.y, minY, maxY);
-                transform.position = pos;
+                totalMove += transform.forward * scrollAmount;
             }
         }
+        if (totalMove.sqrMagnitude > 0.000001f)
+        {
+            controller.Move(totalMove);
+        }
+        Vector3 pos = transform.position;
+        pos.y = Mathf.Clamp(pos.y, minY, maxY);
+        transform.position = pos;
     }
 }
