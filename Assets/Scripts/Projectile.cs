@@ -6,6 +6,9 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float speed = 15f;
     [SerializeField] private float damage = 25f;
 
+    [Header("Visual Effect")]
+    [SerializeField] private GameObject hitEffectPrefab;
+
     public void Seek(Transform _target, float _damage)
     {
         target = _target;
@@ -36,6 +39,12 @@ public class Projectile : MonoBehaviour
         {
             enemyHealth.TakeDamage(damage);
         }
+        SpawnHitEffect(transform.position);
         Destroy(gameObject);
+    }
+    private void SpawnHitEffect(Vector3 position)
+    {
+        if (hitEffectPrefab == null) return;
+        Instantiate(hitEffectPrefab, position, Quaternion.identity);
     }
 }

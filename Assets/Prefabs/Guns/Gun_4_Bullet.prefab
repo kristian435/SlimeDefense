@@ -160,3 +160,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   speed: 30
   damage: 8
+  hitEffectPrefab: {fileID: 2050355310281913187, guid: 89da7cef3ee777c4aab09eddc51410c7, type: 3}

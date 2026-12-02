@@ -235,6 +235,7 @@ MonoBehaviour:
   maxHealth: 7
   moneyWorth: 50
   playerDamageOnLeak: 2
+  deathEffectPrefab: {fileID: 8538471175673699374, guid: a0903cf133908904e8a7c974aee634db, type: 3}
 --- !u!1 &1504792933183653440
 GameObject:
   m_ObjectHideFlags: 0

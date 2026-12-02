@@ -6,6 +6,9 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private float maxHealth = 5f;
     [SerializeField] private int moneyWorth = 50;
     [SerializeField] private int playerDamageOnLeak = 1;
+
+    [Header("Visual effect")]
+    [SerializeField] private GameObject deathEffectPrefab;
     private float currentHealth;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -37,6 +40,13 @@ public class EnemyHealth : MonoBehaviour
         {
             GameManager.Instance.AddMoney(moneyWorth);
         }
+        SpawnDeathEffect();
         Destroy(gameObject);
+    }
+    private void SpawnDeathEffect()
+    {
+        if (deathEffectPrefab == null) return;
+        Vector3 spawnPos = transform.position + Vector3.up * 0.4f;
+        Instantiate(deathEffectPrefab, spawnPos, Quaternion.identity);
     }
 }
