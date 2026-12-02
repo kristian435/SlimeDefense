@@ -302,7 +302,7 @@ MonoBehaviour:
   - {fileID: 1142603805797232067}
   range: 5
   fireRate: 0.7
-  damage: 10
+  damage: 15
   upgradeCost: 400
   partToRotate: {fileID: 4207183510695446557}
   turnSpeed: 5

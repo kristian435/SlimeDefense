@@ -10,10 +10,12 @@ public class GameManager : MonoBehaviour
     [Header("UI viittaukset")]
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject victoryPanel;
+    [SerializeField] private GameObject pauseMenuPanel;
 
     public static GameManager Instance { get; private set; }
     private bool isGameOver = false;
     private bool isGameWon = false;
+    private bool isPausedByMenu;
 
     private void Awake()
     {
@@ -55,6 +57,30 @@ public class GameManager : MonoBehaviour
             gameOverPanel.SetActive(true);
         }
         Time.timeScale = 0f;
+    }
+    // Buttons
+    public void TogglePauseMenu()
+    {
+        if (isPausedByMenu == null) return;
+        bool nextState = !pauseMenuPanel.activeSelf;
+        pauseMenuPanel.SetActive(nextState);
+        isPausedByMenu = nextState;
+        Time.timeScale = nextState ? 0f : 1f;
+    }
+    public void ResumeGame()
+    {
+        if (pauseMenuPanel != null)
+        {
+            pauseMenuPanel.SetActive(false);
+        }
+        isPausedByMenu = false;
+        Time.timeScale = 1f;
+    }   
+    public void ReturnToMainMenu()
+    {
+        isPausedByMenu = false;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
     private void HandleVictory()
     {
