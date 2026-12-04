@@ -6,6 +6,8 @@ public class ShopButton : MonoBehaviour
     [SerializeField] private GameObject towerPrefab;
     [SerializeField] private int towerCost = 100;
 
+    public GameObject TowerPrefab => towerPrefab;
+    public int TowerCost => towerCost;
     public void OnBuyButtonPressed()
     {
         TowerPlacer placer = Object.FindAnyObjectByType<TowerPlacer>();

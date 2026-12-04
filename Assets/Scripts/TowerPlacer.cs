@@ -154,4 +154,13 @@ public class TowerPlacer : MonoBehaviour
             }
         }
     }
+    public void CancelSelection()
+    {
+        if (currentPreviewTower != null)
+        {
+            Destroy(currentPreviewTower);
+            currentPreviewTower = null;
+        }
+        currentSelectedTowerPrefab = null;
+    }
 }
