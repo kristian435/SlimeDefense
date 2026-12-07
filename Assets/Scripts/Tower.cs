@@ -22,6 +22,10 @@ public class Tower : MonoBehaviour
     public int buildCost { get; private set; }
     private int totalInvested;
 
+    private float shipDamageMult = 1f;
+    private float shipRangeMult = 1f;
+    private float shipFireRateMult = 1f;
+
     private Transform target;
     private float fireCountdown = 0f;
 
@@ -34,6 +38,16 @@ public class Tower : MonoBehaviour
     {
         buildCost = cost;
         totalInvested = cost;
+    }
+    public void ApplyShipBuff(float dmgMult, float rngMult, float rateMult)
+    {
+        shipDamageMult *= dmgMult;
+        shipRangeMult *= rngMult;
+        shipFireRateMult *= rateMult;
+
+        damage *= dmgMult;
+        range *= rngMult;
+        fireRate *= rateMult;
     }
 
     void UpdateTarget()
@@ -110,8 +124,8 @@ public class Tower : MonoBehaviour
     public void Upgrade()
     {
         totalInvested += upgradeCost;
-        damage += 0.5f;
-        range += 0.5f;
+        damage += 0.5f * shipDamageMult;
+        range += 0.5f * shipRangeMult;
         upgradeCost = Mathf.RoundToInt(upgradeCost * 1.5f);
         Debug.Log("Tornia päivitetty! Uusi damage: " + damage + ", sijoitettu yhteensä: " + totalInvested);
     }
