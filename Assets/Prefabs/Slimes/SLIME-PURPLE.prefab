@@ -558,7 +558,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3743cb686d3c4124bbe4a0df14a009e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 22
+  maxHealth: 25
   moneyWorth: 150
   playerDamageOnLeak: 4
   deathEffectPrefab: {fileID: 8538471175673699374, guid: a0903cf133908904e8a7c974aee634db, type: 3}

@@ -28,6 +28,12 @@ public class Tower : MonoBehaviour
 
     private Transform target;
     private float fireCountdown = 0f;
+    private TowerShootingAudio shootingAudio;
+
+    private void Awake()
+    {
+        shootingAudio = GetComponentInChildren<TowerShootingAudio>();
+    }
 
     private void Start()
     {
@@ -106,7 +112,7 @@ public class Tower : MonoBehaviour
     private void Shoot()
     {
         if (firePoints == null || firePoints.Length == 0) return;
-
+        bool firedAny = false;
         foreach (Transform firePoint in firePoints)
         {
             if (bulletPrefab != null && firePoint != null)
@@ -118,7 +124,12 @@ public class Tower : MonoBehaviour
                 {
                     projectile.Seek(target, damage);
                 }
+                firedAny = true;
             }
+        }
+        if (firedAny && shootingAudio != null)
+        {
+            shootingAudio.PlayShootSound();
         }
     }
     public void Upgrade()

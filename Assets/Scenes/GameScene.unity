@@ -54981,6 +54981,7 @@ GameObject:
   - component: {fileID: 727951864}
   - component: {fileID: 727951863}
   - component: {fileID: 727951862}
+  - component: {fileID: 727951866}
   m_Layer: 5
   m_Name: CannonTowerButton
   m_TagString: Untagged
@@ -55118,6 +55119,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 727951860}
   m_CullTransparentMesh: 1
+--- !u!114 &727951866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727951860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bf999de24a741248814a8a4e49fce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDrag
+  shopButton: {fileID: 0}
+  towerPlacer: {fileID: 0}
+  mainCamera: {fileID: 0}
+  buildableLayerMask:
+    serializedVersion: 2
+    m_Bits: 128
+  shipRaycastLayerMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  placedTowerLayerName: Tower
+  heightOffset: 0
+  occupiedTowerLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  occupyCheckRadius: 0.4
 --- !u!1001 &728058058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -70479,6 +70507,7 @@ GameObject:
   - component: {fileID: 928360815}
   - component: {fileID: 928360814}
   - component: {fileID: 928360818}
+  - component: {fileID: 928360819}
   m_Layer: 5
   m_Name: DestroyerShipButton
   m_TagString: Untagged
@@ -70628,6 +70657,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bf999de24a741248814a8a4e49fce44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerDragSlot
+  shopButton: {fileID: 0}
+  towerPlacer: {fileID: 0}
+  mainCamera: {fileID: 0}
+  buildableLayerMask:
+    serializedVersion: 2
+    m_Bits: 16
+  shipRaycastLayerMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  placedTowerLayerName: Tower
+  heightOffset: 0
+  occupiedTowerLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  occupyCheckRadius: 0.4
+--- !u!114 &928360819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928360812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bf999de24a741248814a8a4e49fce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDrag
   shopButton: {fileID: 0}
   towerPlacer: {fileID: 0}
   mainCamera: {fileID: 0}
@@ -80773,6 +80829,7 @@ GameObject:
   - component: {fileID: 1016159745}
   - component: {fileID: 1016159744}
   - component: {fileID: 1016159743}
+  - component: {fileID: 1016159747}
   m_Layer: 5
   m_Name: SniperTowerButton
   m_TagString: Untagged
@@ -80910,6 +80967,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1016159741}
   m_CullTransparentMesh: 1
+--- !u!114 &1016159747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016159741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bf999de24a741248814a8a4e49fce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDrag
+  shopButton: {fileID: 0}
+  towerPlacer: {fileID: 0}
+  mainCamera: {fileID: 0}
+  buildableLayerMask:
+    serializedVersion: 2
+    m_Bits: 128
+  shipRaycastLayerMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  placedTowerLayerName: Tower
+  heightOffset: 0
+  occupiedTowerLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  occupyCheckRadius: 0.4
 --- !u!1001 &1016591204
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90057,6 +90141,7 @@ GameObject:
   - component: {fileID: 1082622364}
   - component: {fileID: 1082622363}
   - component: {fileID: 1082622366}
+  - component: {fileID: 1082622367}
   m_Layer: 5
   m_Name: StandardTowerButton
   m_TagString: Untagged
@@ -90194,6 +90279,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopButton
   towerPrefab: {fileID: 7800316232163160896, guid: 19f9c1f5e68cc914d8b26f916813da6e, type: 3}
   towerCost: 100
+--- !u!114 &1082622367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082622361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bf999de24a741248814a8a4e49fce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDrag
+  shopButton: {fileID: 0}
+  towerPlacer: {fileID: 0}
+  mainCamera: {fileID: 0}
+  buildableLayerMask:
+    serializedVersion: 2
+    m_Bits: 128
+  shipRaycastLayerMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  placedTowerLayerName: Tower
+  heightOffset: 0
+  occupiedTowerLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  occupyCheckRadius: 0.4
 --- !u!1 &1088118799 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: 8f059788f09129548819124918076d2e, type: 3}
@@ -95572,6 +95684,7 @@ GameObject:
   - component: {fileID: 1174978373}
   - component: {fileID: 1174978372}
   - component: {fileID: 1174978371}
+  - component: {fileID: 1174978375}
   m_Layer: 5
   m_Name: BetterTowerButton
   m_TagString: Untagged
@@ -95709,6 +95822,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1174978369}
   m_CullTransparentMesh: 1
+--- !u!114 &1174978375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174978369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bf999de24a741248814a8a4e49fce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDrag
+  shopButton: {fileID: 0}
+  towerPlacer: {fileID: 0}
+  mainCamera: {fileID: 0}
+  buildableLayerMask:
+    serializedVersion: 2
+    m_Bits: 128
+  shipRaycastLayerMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  placedTowerLayerName: Tower
+  heightOffset: 0
+  occupiedTowerLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  occupyCheckRadius: 0.4
 --- !u!1 &1175140515 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1619558185565566, guid: 1d9cc67243350f643b8c562ed0503c49, type: 3}
@@ -134728,6 +134868,12 @@ MonoBehaviour:
   buildableLayerMask:
     serializedVersion: 2
     m_Bits: 128
+  shipWaterLayerMask:
+    serializedVersion: 2
+    m_Bits: 16
+  shipRaycastLayerMask:
+    serializedVersion: 2
+    m_Bits: 1024
   placedTowerLayerName: Tower
   heightOffset: 0
   occupiedTowerLayerMask:

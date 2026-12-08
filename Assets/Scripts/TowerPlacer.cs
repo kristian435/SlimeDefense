@@ -5,6 +5,8 @@ public class TowerPlacer : MonoBehaviour
 {
     [Header("Sijoittelu ja Layerit")]
     [SerializeField] private LayerMask buildableLayerMask;
+    [SerializeField] private LayerMask shipWaterLayerMask;
+    [SerializeField] private LayerMask shipRaycastLayerMask;
     [SerializeField] private string placedTowerLayerName = "Tower";
     [SerializeField] private float heightOffset = 0f;
 
@@ -73,6 +75,15 @@ public class TowerPlacer : MonoBehaviour
         return new Vector3(bounds.center.x,bounds.max.y + heightOffset, bounds.center.z);
     }
 
+    private int GetRayMaskForCurrentPreview()
+    {
+        bool isShip = currentPreviewTower != null && currentPreviewTower.GetComponent<ShipDeckBuff>() != null;
+        if (isShip)
+        {
+            return shipWaterLayerMask.value != 0 ? shipWaterLayerMask.value : buildableLayerMask.value;
+        }
+        return buildableLayerMask.value | shipRaycastLayerMask.value;
+    }
     private void FollowMousePosition()
     {
         if (cam == null) cam = Camera.main;
@@ -81,9 +92,23 @@ public class TowerPlacer : MonoBehaviour
         Ray ray = cam.ScreenPointToRay(Input.mousePosition);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, buildableLayerMask))
+        int rayMask = GetRayMaskForCurrentPreview();
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, rayMask))
         {
-            currentPreviewTower.transform.position = GetSnappedPosition(hit);
+            ShipDeckBuff hitShip = currentPreviewTower.GetComponent<ShipDeckBuff>() == null
+                ? hit.collider.GetComponentInParent<ShipDeckBuff>()
+                : null;
+
+            if (hitShip != null && hitShip.TryGetNearestFreeSnapSpot(hit.point, out Transform freeSpot))
+            {
+                currentPreviewTower.transform.position = freeSpot.position;
+                currentPreviewTower.transform.rotation = freeSpot.rotation;
+            }
+            else
+            {
+                currentPreviewTower.transform.position = GetSnappedPosition(hit);
+                currentPreviewTower.transform.rotation = Quaternion.identity;
+            }
         }
     }
     private bool IsSpotOccupied(Vector3 snapPosition)
@@ -99,39 +124,90 @@ public class TowerPlacer : MonoBehaviour
         Ray ray = cam.ScreenPointToRay(Input.mousePosition);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, buildableLayerMask))
+        int rayMask = GetRayMaskForCurrentPreview();
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, rayMask))
         {
-            BuildSite buildSite = hit.collider.GetComponentInParent<BuildSite>();
+            ShipDeckBuff previewShipBuff = currentPreviewTower != null
+                ? currentPreviewTower.GetComponent<ShipDeckBuff>()
+                : null;
 
-            if (buildSite  == null || buildSite.IsAvailable())
+            Vector3 finalPos;
+            Quaternion finalRot = Quaternion.identity;
+            ShipDeckBuff targetShip = null;
+            Transform targetSpot = null;
+
+            if (previewShipBuff != null)
             {
-                Vector3 snappedPos = GetSnappedPosition(hit);
-
-                if (IsSpotOccupied(snappedPos))
+                Vector3 candidatePos = GetSnappedPosition(hit);
+                if (!previewShipBuff.CanFitInWater(candidatePos, Quaternion.identity))
                 {
-                    Debug.LogWarning("Tässä ruudussa on jo torni!");
+                    Debug.LogWarning("Laiva ei mahdu viiteen vesiruutuun tästä kohdasta!");
                     return;
                 }
-                if (GameManager.Instance != null && GameManager.Instance.SpendMoney(currentTowerCost))
+                finalPos = candidatePos;
+            }
+            else
+            {
+                ShipDeckBuff hitShip = hit.collider.GetComponentInParent<ShipDeckBuff>();
+                if (hitShip != null)
                 {
-                    currentPreviewTower.transform.position = GetSnappedPosition(hit);
-                    Transform indicator = currentPreviewTower.transform.Find("RangeIndicator");
-                    if (indicator != null)
+                    if (!hitShip.TryGetNearestFreeSnapSpot(hit.point, out Transform freeSpot))
                     {
-                        Destroy(indicator.gameObject);
-                    }
-                    Tower towerScript = currentPreviewTower.GetComponent<Tower>();
-                    if (towerScript != null)
-                    {
-                        towerScript.SetBuildCost(currentTowerCost);
-                        towerScript.enabled = true;
+                        Debug.LogWarning("Laivassa ei ole vapaata SnapSpot-paikkaa tässä kohtaa!");
+                        return;
                     }
 
-                    Collider[] colliders = currentPreviewTower.GetComponentsInChildren<Collider>();
-                    foreach (Collider col in colliders)
+                    targetShip = hitShip;
+                    targetSpot = freeSpot;
+                    finalPos = freeSpot.position;
+                    finalRot = freeSpot.rotation;
+                }
+                else
+                {
+                    if (((1 << hit.collider.gameObject.layer) & buildableLayerMask.value) == 0)
+                        return;
+
+                    BuildSite buildSite = hit.collider.GetComponentInParent<BuildSite>();
+                    if (buildSite != null && !buildSite.IsAvailable())
+                        return;
+
+                    Vector3 snappedPos = GetSnappedPosition(hit);
+                    if (IsSpotOccupied(snappedPos))
                     {
-                        col.enabled = true;
+                        Debug.LogWarning("Tässä ruudussa on jo torni!");
+                        return;
                     }
+
+                    finalPos = snappedPos;
+                }
+            }
+
+            if (GameManager.Instance != null && GameManager.Instance.SpendMoney(currentTowerCost))
+            {
+                currentPreviewTower.transform.position = finalPos;
+                currentPreviewTower.transform.rotation = finalRot;
+
+                Transform indicator = currentPreviewTower.transform.Find("RangeIndicator");
+                if (indicator != null)
+                {
+                    Destroy(indicator.gameObject);
+                }
+
+                Tower towerScript = currentPreviewTower.GetComponent<Tower>();
+                if (towerScript != null)
+                {
+                    towerScript.SetBuildCost(currentTowerCost);
+                    towerScript.enabled = true;
+                }
+
+                Collider[] colliders = currentPreviewTower.GetComponentsInChildren<Collider>();
+                foreach (Collider col in colliders)
+                {
+                    col.enabled = true;
+                }
+
+                if (previewShipBuff == null)
+                {
                     int towerLayer = LayerMask.NameToLayer(placedTowerLayerName);
                     if (towerLayer != -1)
                     {
@@ -141,16 +217,21 @@ public class TowerPlacer : MonoBehaviour
                             child.gameObject.layer = towerLayer;
                         }
                     }
-                    currentPreviewTower = null;
-                    currentSelectedTowerPrefab = null;
-                    Debug.Log("Torni sijoitettu onnistuneesti!");
                 }
-                else
+                if (targetShip != null && targetSpot != null && towerScript != null)
                 {
-                    Destroy(currentPreviewTower);
-                    currentPreviewTower = null;
-                    currentSelectedTowerPrefab= null;
+                    targetShip.PlaceTowerOnSpot(towerScript, targetSpot);
                 }
+
+                currentPreviewTower = null;
+                currentSelectedTowerPrefab = null;
+                Debug.Log(previewShipBuff != null ? "Laiva sijoitettu onnistuneesti!" : "Torni sijoitettu onnistuneesti!");
+            }
+            else
+            {
+                Destroy(currentPreviewTower);
+                currentPreviewTower = null;
+                currentSelectedTowerPrefab = null;
             }
         }
     }
